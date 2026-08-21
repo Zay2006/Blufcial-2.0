@@ -7,7 +7,7 @@ export const collections = [
     title: "Phi Beta Sigma",
     kicker: "Licensed collection",
     description: "Bold, original artwork for Phi Beta Sigma Fraternity, Inc. — royal blue, pure white, and print-ready precision.",
-    image: "/images/pbs-seal.png",
+    image: "/images/pbs-seal.webp",
     href: "/shop.html?collection=phi-beta-sigma",
   },
   {
@@ -15,7 +15,7 @@ export const collections = [
     title: "Sigma Beta Club",
     kicker: "Youth licensed vendor",
     description: "Official Sigma Beta Club apparel built for leadership, mentorship, and pride.",
-    image: "/images/sbc.jpg",
+    image: "/images/sbc.webp",
     href: "/shop.html?collection=sigma-beta-club",
   },
   {
@@ -23,7 +23,7 @@ export const collections = [
     title: "Bluficial Collection",
     kicker: "Signature drops",
     description: "Statement pieces with a luxury-meets-streetwear edge — original graphics, everyday comfort.",
-    image: "/images/hero-b.png",
+    image: "/images/hero-b.webp",
     href: "/shop.html?collection=bluficial",
   },
 ];
@@ -600,10 +600,10 @@ export const products = [
   }
 ];
 
-export function shopifyImage(url, width = 900) {
+export function shopifyImage(url, width = 700) {
   if (!url) return "";
   const sep = url.includes("?") ? "&" : "?";
-  return `${url}${sep}width=${width}`;
+  return `${url}${sep}width=${width}&format=webp`;
 }
 
 export function formatPrice(product) {

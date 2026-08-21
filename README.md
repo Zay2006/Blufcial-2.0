@@ -58,7 +58,8 @@ src/
   css/styles.css          # brand system
   js/catalog.js           # product snapshot from the live store
   js/home.js shop.js …    # page logic
-public/images/            # logo, wordmark, collection marks
+public/images/            # compressed WebP brand and collection marks
+src/fonts/                # self-hosted Outfit + Cormorant Garamond
 ```
 
 ## Updating products

@@ -3,11 +3,11 @@ import { featuredProducts, formatPrice, shopifyImage } from "./catalog.js";
 import { initChrome, initMarquee } from "./main.js";
 
 function productCard(product) {
-  const img = shopifyImage(product.images[0], 800);
+  const img = shopifyImage(product.images[0], 560);
   return `
     <article class="product-card reveal">
       <a class="thumb" href="shop.html?product=${encodeURIComponent(product.handle)}">
-        <img src="${img}" alt="${product.title}" loading="lazy" />
+        <img src="${img}" alt="${product.title}" loading="lazy" decoding="async" width="560" height="605" />
       </a>
       <div class="body">
         <span class="chip">${product.type}</span>

@@ -17,7 +17,7 @@ export function renderHeader(active) {
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="index.html" aria-label="Bluficial home">
-          <img src="/images/logo.jpg" alt="" width="42" height="42" />
+          <img src="/images/logo-mark.webp" alt="" width="42" height="42" />
           <div class="brand-name">Blu<span>ficial</span></div>
         </a>
         <nav class="nav" aria-label="Primary">

@@ -68,7 +68,7 @@ function renderGrid() {
       return `
         <article class="product-card"${selected}>
           <button class="thumb" type="button" data-open="${product.handle}" aria-label="View ${product.title}">
-            <img src="${shopifyImage(product.images[0], 700)}" alt="${product.title}" loading="lazy" />
+            <img src="${shopifyImage(product.images[0], 560)}" alt="${product.title}" loading="lazy" decoding="async" width="560" height="605" />
           </button>
           <div class="body">
             <span class="chip">${product.type}</span>
@@ -88,12 +88,12 @@ function renderDetail(handle) {
     return;
   }
   activeHandle = product.handle;
-  const img = shopifyImage(product.images[0], 1000);
+  const img = shopifyImage(product.images[0], 800);
   const extra = product.priceMax
     ? `<p>Larger sizes may be priced at $${Number(product.priceMax).toFixed(2)}.</p>`
     : "";
   detail.innerHTML = `
-    <img src="${img}" alt="${product.title}" />
+    <img src="${img}" alt="${product.title}" width="800" height="800" decoding="async" />
     <div class="pad">
       <span class="chip">${product.collection.replaceAll("-", " ")}</span>
       <h2 style="font-size:2.1rem">${product.title}</h2>

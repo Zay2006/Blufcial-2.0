@@ -9,12 +9,7 @@
       content="Bluficial is a premium graphic apparel brand rooted in royal blue and pure white. Licensed vendor for Phi Beta Sigma Fraternity, Inc. and the National Sigma Beta Club Foundation."
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Outfit:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" as="image" href="/images/logo-b.webp" type="image/webp" />
     <script type="module" src="/src/js/home.js"></script>
   </head>
   <body>
@@ -52,7 +47,14 @@
           </div>
           <div class="hero-visual reveal">
             <div class="logo-orb">
-              <img src="/images/logo-b.png" alt="Bluficial B mark" />
+              <img
+                src="/images/logo-b.webp"
+                alt="Bluficial B mark"
+                width="720"
+                height="1080"
+                fetchpriority="high"
+                decoding="async"
+              />
             </div>
             <div class="stamp">Authorized<br />Licensed<br />Vendor</div>
           </div>
@@ -77,7 +79,7 @@
           </div>
           <div class="collection-grid">
             <a class="collection-card contain" href="shop.html?collection=phi-beta-sigma">
-              <img src="/images/pbs-seal.png" alt="" />
+              <img src="/images/pbs-seal.webp" alt="" width="640" height="640" loading="lazy" decoding="async" />
               <div class="overlay">
                 <span class="chip">Licensed</span>
                 <h3>Phi Beta Sigma</h3>
@@ -85,7 +87,7 @@
               </div>
             </a>
             <a class="collection-card" href="shop.html?collection=sigma-beta-club">
-              <img src="/images/sbc.jpg" alt="" />
+              <img src="/images/sbc.webp" alt="" width="800" height="929" loading="lazy" decoding="async" />
               <div class="overlay">
                 <span class="chip">Youth program</span>
                 <h3>Sigma Beta Club</h3>
@@ -93,7 +95,7 @@
               </div>
             </a>
             <a class="collection-card" href="shop.html?collection=bluficial">
-              <img src="/images/wordmark.png" alt="" />
+              <img src="/images/wordmark.webp" alt="" width="900" height="600" loading="lazy" decoding="async" />
               <div class="overlay">
                 <span class="chip">Signature</span>
                 <h3>Bluficial Collection</h3>
