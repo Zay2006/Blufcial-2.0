@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shop — Bluficial</title>
+    <meta
+      name="description"
+      content="Shop Bluficial apparel: licensed Phi Beta Sigma and Sigma Beta Club pieces, hats, tees, and signature drops."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" src="/src/js/shop.js"></script>
+  </head>
+  <body>
+    <div data-header></div>
+    <main id="main">
+      <section class="page-hero">
+        <div class="wrap">
+          <p class="kicker">Shop</p>
+          <h1>The collection.</h1>
+          <p style="max-width: 54ch">
+            Ready-to-wear Bluficial pieces. Checkout still runs through the live
+            store at bluficial.com so inventory, sizes, and payment stay in sync.
+          </p>
+        </div>
+      </section>
+      <section class="section" style="padding-top: 12px">
+        <div class="wrap">
+          <div class="filters" data-filters></div>
+          <div style="display: flex; justify-content: space-between; gap: 16px; margin-bottom: 18px; align-items: center; flex-wrap: wrap">
+            <input class="search" data-search type="search" placeholder="Search tees, hats, Sigma Beta Club…" />
+            <span class="chip" data-count></span>
+          </div>
+          <div class="shop-layout">
+            <div class="product-grid" data-grid></div>
+            <aside class="detail" data-detail aria-live="polite"></aside>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div data-footer></div>
+  </body>
+</html>

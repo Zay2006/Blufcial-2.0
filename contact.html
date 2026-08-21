@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact — Bluficial</title>
+    <meta
+      name="description"
+      content="Request custom Bluficial artwork, chapter drops, or Sigma Beta Club orders. 24–48 hour art turnaround after confirmation."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" src="/src/js/contact.js"></script>
+  </head>
+  <body>
+    <div data-header></div>
+    <main id="main">
+      <section class="page-hero">
+        <div class="wrap">
+          <p class="kicker">Contact</p>
+          <h1>Let’s make it Bluficial.</h1>
+          <p style="max-width: 56ch">
+            Custom graphics, club orders, and chapter merch. Tell us the event, the
+            quantity, and the deadline — we handle the rest.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top: 8px">
+        <div class="wrap split">
+          <form class="panel form" data-contact-form>
+            <label>
+              Name
+              <input name="name" type="text" autocomplete="name" required />
+            </label>
+            <label>
+              Email
+              <input name="email" type="email" autocomplete="email" required />
+            </label>
+            <label>
+              What do you need?
+              <select name="need">
+                <option>Custom graphic / art rendering</option>
+                <option>Phi Beta Sigma chapter order</option>
+                <option>Sigma Beta Club order</option>
+                <option>Ready-to-wear question</option>
+                <option>Something else</option>
+              </select>
+            </label>
+            <label>
+              Project notes
+              <textarea name="message" placeholder="Event date, quantity, sizes, colors, and any reference files." required></textarea>
+            </label>
+            <button class="btn btn-primary" type="submit">Send inquiry</button>
+            <p class="form-status" data-form-status></p>
+            <p>
+              Prefer the current live form?
+              <a href="https://bluficial.com/pages/contact" target="_blank" rel="noreferrer">bluficial.com/pages/contact</a>
+            </p>
+          </form>
+          <div>
+            <div class="policy-grid" style="grid-template-columns: 1fr 1fr">
+              <article class="policy-card">
+                <span class="chip">01</span>
+                <h3>Brief</h3>
+                <p>Share quantity, deadline, and whether this is PBS, SBC, or original Bluficial.</p>
+              </article>
+              <article class="policy-card">
+                <span class="chip">02</span>
+                <h3>Render</h3>
+                <p>Artwork returns in 24–48 hours after confirmation, formatted at 400 DPI.</p>
+              </article>
+              <article class="policy-card">
+                <span class="chip">03</span>
+                <h3>Produce</h3>
+                <p>JPEG, PNG, and TIFF files, optimized for print and digital use.</p>
+              </article>
+              <article class="policy-card">
+                <span class="chip">04</span>
+                <h3>Wear</h3>
+                <p>Ready-to-wear pieces stay available in the live Shopify catalog.</p>
+              </article>
+            </div>
+            <div class="faq-grid" style="margin-top: 18px">
+              <details>
+                <summary>Do you sell unofficial Greek gear?</summary>
+                <p>No. Phi Beta Sigma and Sigma Beta Club items are sold as an authorized licensed vendor.</p>
+              </details>
+              <details>
+                <summary>Can I still check out on the current site?</summary>
+                <p>Yes. Product pages link to bluficial.com so sizes, stock, and payment stay accurate.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div data-footer></div>
+  </body>
+</html>
