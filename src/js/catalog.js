@@ -8,7 +8,7 @@ export const collections = [
     kicker: "Licensed collection",
     description: "Bold, original artwork for Phi Beta Sigma Fraternity, Inc. — royal blue, pure white, and print-ready precision.",
     image: "/images/pbs-seal.webp",
-    href: "/shop.html?collection=phi-beta-sigma",
+    href: "/shop?collection=phi-beta-sigma",
   },
   {
     id: "sigma-beta-club",
@@ -16,7 +16,7 @@ export const collections = [
     kicker: "Youth licensed vendor",
     description: "Official Sigma Beta Club apparel built for leadership, mentorship, and pride.",
     image: "/images/sbc.webp",
-    href: "/shop.html?collection=sigma-beta-club",
+    href: "/shop?collection=sigma-beta-club",
   },
   {
     id: "bluficial",
@@ -24,7 +24,7 @@ export const collections = [
     kicker: "Signature drops",
     description: "Statement pieces with a luxury-meets-streetwear edge — original graphics, everyday comfort.",
     image: "/images/hero-b.webp",
-    href: "/shop.html?collection=bluficial",
+    href: "/shop?collection=bluficial",
   },
 ];
 

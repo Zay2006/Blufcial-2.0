@@ -17,12 +17,12 @@ The live storefront today is a default Shopify Dawn theme whose homepage is most
 
 ## Pages
 
-| Page | Purpose |
+| URL | Purpose |
 | --- | --- |
-| `index.html` | Hero, collections, featured drop, studio intro, custom-work CTA |
-| `shop.html` | Full catalog with filters, search, and product detail |
-| `about.html` | Business policy + licensor credentials |
-| `contact.html` | Custom artwork brief + process |
+| `/` | Hero, collections, featured drop, studio intro, custom-work CTA |
+| `/shop` | Full catalog with filters, search, and product detail |
+| `/about` | Business policy + licensor credentials |
+| `/contact` | Custom artwork brief + process |
 
 ## Local development
 

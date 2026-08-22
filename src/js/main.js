@@ -1,22 +1,24 @@
 const pages = [
-  ["Home", "index.html"],
-  ["Shop", "shop.html"],
-  ["About", "about.html"],
-  ["Contact", "contact.html"],
+  ["Home", "/"],
+  ["Shop", "/shop"],
+  ["About", "/about"],
+  ["Contact", "/contact"],
 ];
 
-function currentFile() {
-  const path = window.location.pathname.split("/").pop();
-  return path === "" || path === "/" ? "index.html" : path;
+function currentPath() {
+  const path = window.location.pathname.replace(/\/+$/, "") || "/";
+  if (path === "/index.html") return "/";
+  if (path.endsWith(".html")) return path.replace(/\.html$/, "");
+  return path;
 }
 
 export function renderHeader(active) {
-  const file = active || currentFile();
+  const file = active || currentPath();
   return `
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand" href="index.html" aria-label="Bluficial home">
+        <a class="brand" href="/" aria-label="Bluficial home">
           <img src="/images/logo-mark.webp" alt="" width="42" height="42" />
           <div class="brand-name">Blu<span>ficial</span></div>
         </a>
@@ -30,7 +32,7 @@ export function renderHeader(active) {
         </nav>
         <div class="header-cta">
           <a class="btn btn-ghost" href="https://bluficial.com" target="_blank" rel="noreferrer">Live store</a>
-          <a class="btn btn-primary" href="shop.html">Shop the drop</a>
+          <a class="btn btn-primary" href="/shop">Shop the drop</a>
           <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
             <span></span>
           </button>
@@ -54,9 +56,9 @@ export function renderFooter() {
         </div>
         <div class="footer-links">
           <strong>Explore</strong>
-          <a href="shop.html">Shop</a>
-          <a href="about.html">About &amp; policy</a>
-          <a href="contact.html">Custom design</a>
+          <a href="/shop">Shop</a>
+          <a href="/about">About &amp; policy</a>
+          <a href="/contact">Custom design</a>
           <a href="https://bluficial.com/collections/all" target="_blank" rel="noreferrer">Shopify catalog</a>
         </div>
         <div class="footer-links">

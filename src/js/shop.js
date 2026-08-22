@@ -104,7 +104,7 @@ function renderDetail(handle) {
       ${extra}
       <div class="hero-actions">
         <a class="btn btn-primary" href="${product.shopify}" target="_blank" rel="noreferrer">Buy on Bluficial</a>
-        <a class="btn btn-ghost" href="contact.html">Request a custom version</a>
+        <a class="btn btn-ghost" href="/contact">Request a custom version</a>
       </div>
     </div>
   `;
