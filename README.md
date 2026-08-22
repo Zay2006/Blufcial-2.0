@@ -11,7 +11,8 @@ The live storefront today is a default Shopify Dawn theme whose homepage is most
 - Dark, editorial layout in royal blue, white, and ink — closer to the brand than the current white Shopify theme
 - Home, Shop, About, and Contact pages with the original studio policy (24–48 hour art, 400 DPI, JPEG/PNG/TIFF)
 - Licensed-vendor treatment for **Phi Beta Sigma Fraternity, Inc.** and the **National Sigma Beta Club Foundation**
-- Shop grid with collection/type filters and a live product detail pane
+- Shop grid with collection/type filters and a product detail pane
+- Catalog loads live from Shopify, so published adds/removes appear on refresh
 - Product “Buy” buttons still send shoppers to the current Shopify product pages so inventory and checkout stay accurate
 - Custom-design inquiry form for chapter drops and club orders
 
@@ -56,7 +57,8 @@ Checkout still happens on Shopify until you connect a cart. That is intentional:
 index.html / shop.html / about.html / contact.html
 src/
   css/styles.css          # brand system
-  js/catalog.js           # product snapshot from the live store
+  js/store.js             # live Shopify catalog + fallback snapshot
+  js/catalog.js           # fallback product snapshot
   js/home.js shop.js …    # page logic
 public/images/            # compressed WebP brand and collection marks
 src/fonts/                # self-hosted Outfit + Cormorant Garamond
@@ -64,13 +66,9 @@ src/fonts/                # self-hosted Outfit + Cormorant Garamond
 
 ## Updating products
 
-`src/js/catalog.js` is a snapshot of the live [Shopify products.json](https://bluficial.com/products.json) catalog. After new drops go live on Shopify:
+The shop reads the live Bluficial Shopify catalog through `/store` (proxied to `https://bluficial.com`). The owner adds, hides, or deletes products in Shopify admin; this site picks up published changes on the next page load.
 
-1. Refresh the snapshot (or paste the new product objects into `catalog.js`)
-2. Keep `shopify` URLs pointing at `https://bluficial.com/products/{handle}`
-3. Rebuild
-
-Product photos stay on the Shopify CDN so you do not have to re-export every mockup.
+`src/js/catalog.js` is only a fallback if the live store cannot be reached. Product photos stay on the Shopify CDN.
 
 ## Customizing contact
 

@@ -3,6 +3,12 @@
   publish = "dist"
 
 [[redirects]]
+  from = "/store/*"
+  to = "https://bluficial.com/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/shop"
   to = "/shop.html"
   status = 200

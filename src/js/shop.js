@@ -1,20 +1,22 @@
 import "../css/styles.css";
 import {
   collections,
+  featuredProducts,
   filterProducts,
   formatPrice,
   getProduct,
-  products,
+  loadCatalog,
   shopifyImage,
-} from "./catalog.js";
+} from "./store.js";
 import { initChrome } from "./main.js";
 
 initChrome();
 
 const params = new URLSearchParams(window.location.search);
+let catalog = [];
 let activeCollection = params.get("collection") || "all";
 let activeCategory = params.get("category") || "all";
-let activeHandle = params.get("product") || products[0]?.handle;
+let activeHandle = params.get("product") || "";
 let query = params.get("q") || "";
 
 const grid = document.querySelector("[data-grid]");
@@ -22,6 +24,7 @@ const detail = document.querySelector("[data-detail]");
 const search = document.querySelector("[data-search]");
 const filters = document.querySelector("[data-filters]");
 const count = document.querySelector("[data-count]");
+const liveStatus = document.querySelector("[data-live]");
 
 const collectionFilters = [
   ["all", "All"],
@@ -56,7 +59,7 @@ function renderFilters() {
 }
 
 function renderGrid() {
-  const list = filterProducts({
+  const list = filterProducts(catalog, {
     collection: activeCollection,
     category: activeCategory,
     query,
@@ -82,9 +85,9 @@ function renderGrid() {
 }
 
 function renderDetail(handle) {
-  const product = getProduct(handle) || products[0];
+  const product = getProduct(catalog, handle) || catalog[0];
   if (!product) {
-    detail.innerHTML = "<div class='pad'><p>No products found.</p></div>";
+    detail.innerHTML = "<div class='pad'><p>Loading the catalog…</p></div>";
     return;
   }
   activeHandle = product.handle;
@@ -119,14 +122,17 @@ function syncUrl() {
   setOrDelete("collection", activeCollection, "all");
   setOrDelete("category", activeCategory, "all");
   setOrDelete("q", query, "");
-  setOrDelete("product", activeHandle, products[0]?.handle);
+  setOrDelete("product", activeHandle, catalog[0]?.handle);
   history.replaceState({}, "", next);
 }
 
-renderFilters();
-if (search) search.value = query;
-renderDetail(activeHandle);
-renderGrid();
+function bindShop() {
+  renderFilters();
+  if (search) search.value = query;
+  renderDetail(activeHandle);
+  renderGrid();
+  syncUrl();
+}
 
 filters.addEventListener("click", (event) => {
   const button = event.target.closest("button");
@@ -151,4 +157,15 @@ search?.addEventListener("input", (event) => {
   query = event.target.value;
   renderGrid();
   syncUrl();
+});
+
+loadCatalog().then((loaded) => {
+  catalog = loaded.products;
+  if (liveStatus) {
+    liveStatus.textContent = loaded.live
+      ? "Live catalog from the Bluficial store"
+      : "Showing saved catalog (live store unreachable)";
+  }
+  if (!activeHandle) activeHandle = catalog[0]?.handle || "";
+  bindShop();
 });

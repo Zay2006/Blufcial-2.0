@@ -44,5 +44,21 @@ export default defineConfig({
   server: {
     host: true,
     port: 5173,
+    proxy: {
+      "/store": {
+        target: "https://bluficial.com",
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/store/, ""),
+      },
+    },
+  },
+  preview: {
+    proxy: {
+      "/store": {
+        target: "https://bluficial.com",
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/store/, ""),
+      },
+    },
   },
 });
