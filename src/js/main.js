@@ -70,6 +70,7 @@ export function renderFooter() {
       </div>
       <div class="wrap legal">
         © ${year} Bluficial LLC. Phi Beta Sigma® and Sigma Beta Club names and marks are property of their respective owners. Bluficial is an authorized licensed vendor. Artwork and product photography remain the property of Bluficial LLC.
+        <p style="margin-top:10px">Built with ❤️ and Vite</p>
       </div>
     </footer>
   `;
