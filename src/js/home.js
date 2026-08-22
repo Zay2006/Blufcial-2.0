@@ -1,5 +1,5 @@
 import "../css/styles.css";
-import { featuredProducts, formatPrice, shopifyImage } from "./catalog.js";
+import { featuredProducts, formatPrice, loadCatalog, shopifyImage } from "./store.js";
 import { initChrome, initMarquee } from "./main.js";
 
 function productCard(product) {
@@ -23,5 +23,8 @@ initMarquee();
 
 const featured = document.querySelector("[data-featured]");
 if (featured) {
-  featured.innerHTML = featuredProducts().map(productCard).join("");
+  featured.innerHTML = "<p>Loading the current drop…</p>";
+  loadCatalog().then(({ products }) => {
+    featured.innerHTML = featuredProducts(products).map(productCard).join("");
+  });
 }
