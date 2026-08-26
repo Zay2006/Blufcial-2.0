@@ -13,7 +13,7 @@ The live storefront today is a default Shopify Dawn theme whose homepage is most
 - Licensed-vendor treatment for **Phi Beta Sigma Fraternity, Inc.** and the **National Sigma Beta Club Foundation**
 - Shop grid with collection/type filters and a product detail pane
 - Catalog loads live from Shopify, so published adds/removes appear on refresh
-- Product “Buy” buttons still send shoppers to the current Shopify product pages so inventory and checkout stay accurate
+- On-site cart with size/color options; Checkout uses a Shopify cart permalink (`/cart/{variant}:{qty}?checkout`) so payment happens on Shopify, not the old Dawn product pages
 - Custom-design inquiry form for chapter drops and club orders
 
 ## Pages
@@ -49,7 +49,7 @@ npm run preview  # serve the built site locally
 - GitHub Pages, Cloudflare Pages, or any static host
 - A custom domain such as `bluficial.com` when you are ready to replace the current theme
 
-Checkout still happens on Shopify until you connect a cart. That is intentional: this site is the new brand layer, not a second inventory system.
+The cart lives on this site (localStorage). Checkout uses a Shopify cart permalink so inventory, taxes, and payment stay on Shopify — shoppers are not sent to Dawn product pages.
 
 ## Project layout
 
@@ -57,7 +57,8 @@ Checkout still happens on Shopify until you connect a cart. That is intentional:
 index.html / shop.html / about.html / contact.html
 src/
   css/styles.css          # brand system
-  js/store.js             # live Shopify catalog + fallback snapshot
+  js/store.js             # live Shopify catalog + variant matching
+  js/cart.js              # local cart + Shopify checkout permalink
   js/catalog.js           # fallback product snapshot
   js/home.js shop.js …    # page logic
 public/images/            # compressed WebP brand and collection marks

@@ -25,7 +25,7 @@ form?.addEventListener("submit", (event) => {
   );
 
   status.textContent =
-    "Opening a message draft. You can also reach the live store contact form on bluficial.com.";
+    "Opening a message draft to hello@bluficial.com.";
   window.location.href = `mailto:hello@bluficial.com?subject=${subject}&body=${body}`;
   form.reset();
 });

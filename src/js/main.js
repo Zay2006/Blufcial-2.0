@@ -1,3 +1,5 @@
+import { bindCart } from "./cart.js";
+
 const pages = [
   ["Home", "/"],
   ["Shop", "/shop"],
@@ -31,7 +33,10 @@ export function renderHeader(active) {
             .join("")}
         </nav>
         <div class="header-cta">
-          <a class="btn btn-ghost" href="https://bluficial.com" target="_blank" rel="noreferrer">Live store</a>
+          <button class="cart-toggle" type="button" data-cart-open aria-label="Open cart" aria-expanded="false">
+            Cart
+            <span class="cart-badge" data-cart-count hidden>0</span>
+          </button>
           <a class="btn btn-primary" href="/shop">Shop the drop</a>
           <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
             <span></span>
@@ -39,6 +44,28 @@ export function renderHeader(active) {
         </div>
       </div>
     </header>
+    <div class="cart-drawer" data-cart-drawer>
+      <div class="cart-backdrop" data-cart-close></div>
+      <aside class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+        <header class="cart-head">
+          <h2 id="cart-title">Your cart</h2>
+          <button class="cart-close" type="button" data-cart-close data-cart-close-btn aria-label="Close cart">Close</button>
+        </header>
+        <div class="cart-body">
+          <p class="cart-empty" data-cart-empty>Your cart is empty. Add a piece from the shop.</p>
+          <div class="cart-items" data-cart-items></div>
+        </div>
+        <footer class="cart-foot">
+          <div class="cart-subtotal">
+            <span>Subtotal</span>
+            <strong data-cart-subtotal>$0.00</strong>
+          </div>
+          <p>Taxes and shipping are calculated at Shopify Checkout — not on the old Dawn storefront.</p>
+          <a class="btn btn-primary" data-cart-checkout href="#">Checkout</a>
+        </footer>
+      </aside>
+    </div>
+    <div class="cart-toast" data-cart-toast hidden></div>
   `;
 }
 
@@ -59,7 +86,6 @@ export function renderFooter() {
           <a href="/shop">Shop</a>
           <a href="/about">About &amp; policy</a>
           <a href="/contact">Custom design</a>
-          <a href="https://bluficial.com/collections/all" target="_blank" rel="noreferrer">Shopify catalog</a>
         </div>
         <div class="footer-links">
           <strong>Licensed vendor</strong>
@@ -87,6 +113,8 @@ export function initChrome() {
     const open = document.body.classList.toggle("nav-open");
     toggle.setAttribute("aria-expanded", String(open));
   });
+
+  bindCart();
 }
 
 export function initMarquee() {

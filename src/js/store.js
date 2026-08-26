@@ -30,21 +30,75 @@ function categoryFor(raw) {
   return "apparel";
 }
 
+export function selectableOptions(options = []) {
+  return options
+    .map((opt) => ({
+      name: opt.name,
+      values: (opt.values || []).filter((value) => value && value !== "Default Title"),
+    }))
+    .filter((opt) => opt.name && opt.name !== "Title" && opt.values.length);
+}
+
+function normalizeVariant(raw, rawOptions) {
+  const selected = {};
+  rawOptions.forEach((opt, index) => {
+    const slot = opt.position || index + 1;
+    if (opt.name && opt.name !== "Title") {
+      selected[opt.name] = raw[`option${slot}`];
+    }
+  });
+  return {
+    id: raw.id,
+    title: raw.title === "Default Title" ? "" : raw.title,
+    price: String(raw.price),
+    compareAt: raw.compare_at_price,
+    available: raw.available !== false,
+    options: selected,
+    image: raw.featured_image?.src || null,
+  };
+}
+
+export function matchVariant(product, picks = {}) {
+  const variants = product.variants || [];
+  if (!variants.length) return null;
+  const options = product.options || [];
+  if (!options.length) return variants.find((variant) => variant.available) || variants[0];
+  return (
+    variants.find((variant) =>
+      options.every((opt) => {
+        const pick = picks[opt.name];
+        if (!pick) return true;
+        return String(variant.options[opt.name]) === String(pick);
+      })
+    ) || null
+  );
+}
+
+export function picksFrom(root) {
+  const picks = {};
+  root?.querySelectorAll("[data-option]").forEach((el) => {
+    picks[el.dataset.option] = el.value;
+  });
+  return picks;
+}
+
 export function normalizeProduct(raw, collection = "bluficial", featured = false) {
-  const variants = raw.variants || [];
+  const rawOptions = raw.options || [];
+  const options = selectableOptions(rawOptions);
+  const variants = (raw.variants || []).map((variant) => normalizeVariant(variant, rawOptions));
   const prices = [...new Set(variants.map((v) => Number(v.price)).filter((n) => !Number.isNaN(n)))].sort(
     (a, b) => a - b
   );
   const colors = [];
   const sizes = [];
-  for (const opt of raw.options || []) {
+  for (const opt of options) {
     const name = String(opt.name || "").toLowerCase();
-    const values = (opt.values || []).filter((v) => v && v !== "Default Title");
-    if (name === "color") colors.push(...values);
-    if (name === "size") sizes.push(...values);
+    if (name === "color") colors.push(...opt.values);
+    if (name === "size") sizes.push(...opt.values);
   }
   const min = prices[0] ?? 0;
   const max = prices[prices.length - 1] ?? min;
+  const firstAvailable = variants.find((variant) => variant.available) || variants[0];
   return {
     title: raw.title,
     handle: raw.handle,
@@ -55,12 +109,13 @@ export function normalizeProduct(raw, collection = "bluficial", featured = false
     priceMax: max !== min ? max.toFixed(2) : null,
     colors,
     sizes,
+    options,
+    variants,
     images: (raw.images || []).map((img) => img.src).filter(Boolean),
     description: stripHtml(raw.body_html),
     featured,
-    available: variants.some((v) => v.available !== false),
-    variantId: variants[0]?.id ?? null,
-    shopify: `https://bluficial.com/products/${raw.handle}`,
+    available: variants.some((v) => v.available),
+    variantId: firstAvailable?.id ?? null,
   };
 }
 
@@ -112,6 +167,15 @@ export async function loadCatalog() {
     if (!list.length) throw new Error("empty catalog");
     return { products: list, live: true };
   } catch {
-    return { products: fallbackProducts, live: false };
+    return {
+      products: fallbackProducts.map((product) => ({
+        ...product,
+        options: product.options || [],
+        variants: product.variants || [],
+        available: product.available ?? true,
+        variantId: product.variantId ?? null,
+      })),
+      live: false,
+    };
   }
 }
