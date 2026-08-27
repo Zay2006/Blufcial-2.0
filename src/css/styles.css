@@ -970,6 +970,7 @@ a.footer-title:hover {
 
 .search {
   min-height: 42px;
+  min-width: min(280px, 100%);
   border-radius: 999px;
   border: 1px solid var(--line);
   background: #0b1220;
@@ -981,10 +982,6 @@ a.footer-title:hover {
   background: var(--white);
   color: #09101c;
   border-color: var(--white);
-}
-
-.search {
-  min-width: min(280px, 100%);
 }
 
 .shop-layout {
