@@ -825,6 +825,8 @@ body.cart-open .cart-panel {
 
 .chip {
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: fit-content;
   padding: 4px 9px;
   border-radius: 999px;
@@ -945,11 +947,27 @@ a.footer-title:hover {
 .filters {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
   margin-bottom: 28px;
 }
 
-.filter,
+.filters .chip {
+  min-height: 42px;
+  padding: 0 12px;
+}
+
+.filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #0b1220;
+  padding: 0 16px;
+}
+
 .search {
   min-height: 42px;
   border-radius: 999px;
