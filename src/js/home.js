@@ -1,4 +1,3 @@
-import "../css/styles.css";
 import { featuredProducts, formatPrice, loadCatalog, shopifyImage } from "./store.js";
 import { initChrome, initMarquee } from "./main.js";
 

@@ -926,6 +926,15 @@ body.cart-open .cart-panel {
   color: var(--muted);
 }
 
+.footer-title {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+a.footer-title:hover {
+  color: var(--royal-soft);
+}
+
 .legal {
   color: var(--faint);
   font-size: 0.86rem;
@@ -1059,15 +1068,13 @@ details p {
 }
 
 .reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  animation: rise 0.8s var(--ease) forwards;
+  animation: rise 0.8s var(--ease);
 }
 
 @keyframes rise {
-  to {
-    opacity: 1;
-    transform: none;
+  from {
+    opacity: 0;
+    transform: translateY(18px);
   }
 }
 

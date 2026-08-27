@@ -14,6 +14,7 @@ The live storefront today is a default Shopify Dawn theme whose homepage is most
 - Shop grid with collection/type filters and a product detail pane
 - Catalog loads live from Shopify, so published adds/removes appear on refresh
 - On-site cart with size/color options; Checkout uses a Shopify cart permalink (`/cart/{variant}:{qty}?checkout`) so payment happens on Shopify, not the old Dawn product pages
+- Stylesheet and header/footer ship in the HTML so page changes don’t flash unstyled markup
 - Custom-design inquiry form for chapter drops and club orders
 
 ## Pages
@@ -57,6 +58,7 @@ The cart lives on this site (localStorage). Checkout uses a Shopify cart permali
 index.html / shop.html / about.html / contact.html
 src/
   css/styles.css          # brand system
+  chrome.js               # header/footer markup (injected into HTML at build/dev)
   js/store.js             # live Shopify catalog + variant matching
   js/cart.js              # local cart + Shopify checkout permalink
   js/catalog.js           # fallback product snapshot
