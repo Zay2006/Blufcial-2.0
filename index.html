@@ -26,20 +26,20 @@
     <main id="main">
       <section class="hero">
         <div class="wrap hero-grid">
-          <div class="reveal">
-            <p class="kicker">Bluficial LLC · Graphic apparel</p>
-            <h1>It’s not <em>Official</em> unless it’s Bluficial.</h1>
-            <p class="hero-copy">
+          <div>
+            <p class="kicker hero-in" style="--d: 0">Bluficial LLC · Graphic apparel</p>
+            <h1 class="hero-in" style="--d: 1">It’s not <em>Official</em> unless it’s Bluficial.</h1>
+            <p class="hero-copy hero-in" style="--d: 2">
               A premium design house for bold, original artwork — sharp vectors,
               high-impact typography, and culturally rich storytelling in royal blue
               and pure white. Licensed for Phi Beta Sigma Fraternity, Inc. and the
               National Sigma Beta Club Foundation.
             </p>
-            <div class="hero-actions">
+            <div class="hero-actions hero-in" style="--d: 3">
               <a class="btn btn-primary" href="/shop">Shop the collection</a>
               <a class="btn btn-ghost" href="/contact">Start a custom design</a>
             </div>
-            <div class="hero-meta">
+            <div class="hero-meta hero-in" style="--d: 4">
               <div>
                 <b>24–48 hrs</b>
                 <span>Art turnaround</span>
@@ -54,7 +54,7 @@
               </div>
             </div>
           </div>
-          <div class="hero-visual reveal">
+          <div class="hero-visual">
             <div class="logo-orb">
               <img
                 src="/images/logo-b.webp"
@@ -76,7 +76,7 @@
 
       <section class="section">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head" data-reveal>
             <div>
               <p class="kicker">Collections</p>
               <h2>Built for pride. Styled for now.</h2>
@@ -87,7 +87,7 @@
             </p>
           </div>
           <div class="collection-grid">
-            <a class="collection-card contain" href="/shop?collection=phi-beta-sigma">
+            <a class="collection-card contain" href="/shop?collection=phi-beta-sigma" data-reveal style="--reveal-delay: 0ms">
               <img src="/images/pbs-seal.webp" alt="" width="640" height="640" loading="lazy" decoding="async" />
               <div class="overlay">
                 <span class="chip">Licensed</span>
@@ -95,7 +95,7 @@
                 <p>Officially licensed gear with a clean contemporary edge.</p>
               </div>
             </a>
-            <a class="collection-card" href="/shop?collection=sigma-beta-club">
+            <a class="collection-card" href="/shop?collection=sigma-beta-club" data-reveal style="--reveal-delay: 80ms">
               <img src="/images/sbc.webp" alt="" width="800" height="929" loading="lazy" decoding="async" />
               <div class="overlay">
                 <span class="chip">Youth program</span>
@@ -103,7 +103,7 @@
                 <p>Authentic apparel for leadership, mentorship, and pride.</p>
               </div>
             </a>
-            <a class="collection-card" href="/shop?collection=bluficial">
+            <a class="collection-card" href="/shop?collection=bluficial" data-reveal style="--reveal-delay: 160ms">
               <img src="/images/wordmark.webp" alt="" width="900" height="600" loading="lazy" decoding="async" />
               <div class="overlay">
                 <span class="chip">Signature</span>
@@ -117,7 +117,7 @@
 
       <section class="section" style="padding-top: 0">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head" data-reveal>
             <div>
               <p class="kicker">Featured</p>
               <h2>The current drop.</h2>
@@ -130,11 +130,11 @@
 
       <section class="section" style="padding-top: 0">
         <div class="wrap split">
-          <div>
+          <div data-reveal>
             <p class="kicker">The house</p>
             <h2>Precision, speed, and a look you can recognize from across the room.</h2>
           </div>
-          <div class="panel">
+          <div class="panel" data-reveal style="--reveal-delay: 90ms">
             <p>
               Bluficial Apparel provides professional graphic design and apparel
               services with a focus on top-quality customer service and fast
@@ -151,7 +151,7 @@
 
       <section class="section" style="padding-top: 0">
         <div class="wrap">
-          <div class="cta-band">
+          <div class="cta-band" data-reveal>
             <p class="kicker">Custom work</p>
             <h2>Need a chapter drop, a club order, or a one-off graphic?</h2>
             <p style="max-width: 52ch; color: #d5def0">

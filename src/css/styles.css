@@ -198,7 +198,7 @@ p {
   color: var(--white);
 }
 
-.nav a[aria-current="page"]::after {
+.nav a::after {
   content: "";
   position: absolute;
   left: 0;
@@ -206,6 +206,14 @@ p {
   bottom: -8px;
   height: 2px;
   background: var(--royal);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s var(--ease);
+}
+
+.nav a:hover::after,
+.nav a[aria-current="page"]::after {
+  transform: scaleX(1);
 }
 
 .header-cta {
@@ -225,18 +233,27 @@ p {
   border: 1px solid transparent;
   font-weight: 560;
   letter-spacing: 0.02em;
-  transition: transform 0.25s var(--ease), background 0.25s var(--ease),
-    border-color 0.25s var(--ease), color 0.25s var(--ease);
+  transition: transform 0.22s var(--ease), background 0.22s var(--ease),
+    border-color 0.22s var(--ease), color 0.22s var(--ease),
+    box-shadow 0.22s var(--ease);
 }
 
 .btn:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px) scale(1.02);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .btn-primary {
   background: linear-gradient(180deg, #2b74ea, var(--royal-deep));
   color: var(--white);
   box-shadow: 0 10px 30px rgba(26, 95, 209, 0.28);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 16px 40px rgba(26, 95, 209, 0.48);
 }
 
 .btn-ghost {
@@ -272,10 +289,12 @@ p {
   border: 1px solid var(--line);
   background: transparent;
   color: var(--ink);
+  transition: transform 0.22s var(--ease), border-color 0.22s var(--ease);
 }
 
 .cart-toggle:hover {
   border-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
 }
 
 .cart-badge {
@@ -289,6 +308,22 @@ p {
   font-weight: 700;
   display: inline-grid;
   place-items: center;
+}
+
+.cart-badge.is-pop {
+  animation: badge-pop 0.38s var(--ease);
+}
+
+@keyframes badge-pop {
+  0% {
+    transform: scale(0.6);
+  }
+  55% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 .cart-drawer {
@@ -394,6 +429,7 @@ body.cart-open .cart-panel {
   gap: 12px;
   padding-bottom: 14px;
   border-bottom: 1px solid var(--line);
+  animation: rise 0.35s var(--ease);
 }
 
 .cart-thumb,
@@ -485,6 +521,21 @@ body.cart-open .cart-panel {
   padding: 10px 16px;
   border-radius: 999px;
   font-weight: 600;
+}
+
+.cart-toast.is-show {
+  animation: toast-in 0.35s var(--ease);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
 }
 
 .buy-form {
@@ -632,6 +683,19 @@ body.cart-open .cart-panel {
   height: 100%;
   object-fit: contain;
   filter: drop-shadow(0 18px 40px rgba(26, 95, 209, 0.28));
+  animation: logo-float 5.6s ease-in-out infinite;
+}
+
+@keyframes logo-float {
+  0%,
+  100% {
+    transform: translateY(0);
+    filter: drop-shadow(0 18px 40px rgba(26, 95, 209, 0.28));
+  }
+  50% {
+    transform: translateY(-14px);
+    filter: drop-shadow(0 28px 54px rgba(126, 176, 255, 0.42));
+  }
 }
 
 .stamp {
@@ -650,6 +714,18 @@ body.cart-open .cart-panel {
   text-transform: uppercase;
   background: rgba(5, 7, 12, 0.72);
   transform: rotate(-12deg);
+  animation: stamp-in 0.7s var(--ease) 0.48s both;
+}
+
+@keyframes stamp-in {
+  from {
+    opacity: 0;
+    transform: rotate(-22deg) scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-12deg) scale(1);
+  }
 }
 
 .marquee {
@@ -662,7 +738,7 @@ body.cart-open .cart-panel {
   display: flex;
   gap: 36px;
   width: max-content;
-  animation: marquee 28s linear infinite;
+  animation: marquee 18s linear infinite;
   padding: 16px 0;
   font-size: 0.82rem;
   letter-spacing: 0.28em;
@@ -730,6 +806,14 @@ body.cart-open .cart-panel {
   overflow: hidden;
   border: 1px solid var(--line);
   background: var(--bg-card);
+  transition: transform 0.4s var(--ease), border-color 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
+}
+
+.collection-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(126, 176, 255, 0.38);
+  box-shadow: 0 28px 60px rgba(4, 12, 28, 0.5);
 }
 
 .collection-card img {
@@ -773,6 +857,14 @@ body.cart-open .cart-panel {
   border-radius: var(--radius);
   overflow: hidden;
   min-height: 100%;
+  transition: transform 0.4s var(--ease), border-color 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(126, 176, 255, 0.38);
+  box-shadow: 0 28px 60px rgba(4, 12, 28, 0.5);
 }
 
 .product-card .thumb {
@@ -966,6 +1058,12 @@ a.footer-title:hover {
   border: 1px solid var(--line);
   background: #0b1220;
   padding: 0 16px;
+  transition: transform 0.18s var(--ease), background 0.18s var(--ease),
+    color 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+
+.filter:active {
+  transform: scale(0.96);
 }
 
 .search {
@@ -999,6 +1097,17 @@ a.footer-title:hover {
   background: var(--bg-card);
   overflow: hidden;
   min-height: 480px;
+}
+
+.detail.is-swap {
+  animation: detail-in 0.4s var(--ease);
+}
+
+@keyframes detail-in {
+  from {
+    opacity: 0.4;
+    transform: translateY(10px);
+  }
 }
 
 .detail img {
@@ -1083,13 +1192,44 @@ details p {
 }
 
 .reveal {
-  animation: rise 0.8s var(--ease);
+  animation: rise 0.55s var(--ease);
+}
+
+.hero-in,
+.page-hero .wrap > * {
+  animation: rise 0.55s var(--ease) both;
+  animation-delay: calc(var(--d, 0) * 70ms);
+}
+
+.page-hero .wrap > *:nth-child(1) {
+  --d: 0;
+}
+.page-hero .wrap > *:nth-child(2) {
+  --d: 1;
+}
+.page-hero .wrap > *:nth-child(3) {
+  --d: 2;
+}
+.page-hero .wrap > *:nth-child(4) {
+  --d: 3;
+}
+
+.will-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.will-reveal.is-in {
+  opacity: 1;
+  transform: none;
 }
 
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(16px);
   }
 }
 
@@ -1148,11 +1288,36 @@ details p {
 
   .marquee-track,
   .reveal,
+  .hero-in,
+  .page-hero .wrap > *,
+  .logo-orb img,
+  .stamp,
+  .cart-item,
+  .cart-toast.is-show,
+  .cart-badge.is-pop,
+  .detail.is-swap,
   .product-card img,
   .collection-card img {
     animation: none;
     transition: none;
     opacity: 1;
+    transform: none;
+  }
+
+  .stamp {
+    transform: rotate(-12deg);
+  }
+
+  .will-reveal,
+  .will-reveal.is-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .btn:hover,
+  .collection-card:hover,
+  .product-card:hover {
     transform: none;
   }
 }

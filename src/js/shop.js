@@ -11,6 +11,7 @@ import {
 } from "./store.js";
 import { addItem, openCart, toast } from "./cart.js";
 import { initChrome } from "./main.js";
+import { observeReveal } from "./motion.js";
 
 initChrome();
 
@@ -123,7 +124,7 @@ function renderGrid() {
     .map((product) => {
       const selected = product.handle === activeHandle ? ' style="outline:1px solid #7eb0ff"' : "";
       return `
-        <article class="product-card"${selected}>
+        <article class="product-card" data-reveal${selected}>
           <button class="thumb" type="button" data-open="${product.handle}" aria-label="View ${product.title}">
             <img src="${shopifyImage(product.images[0], 560)}" alt="${product.title}" loading="lazy" decoding="async" width="560" height="605" />
           </button>
@@ -172,6 +173,9 @@ function renderDetail(handle) {
     </div>
   `;
   updateBuyState(product);
+  detail.classList.remove("is-swap");
+  void detail.offsetWidth;
+  detail.classList.add("is-swap");
 }
 
 function syncUrl() {
@@ -192,6 +196,7 @@ function bindShop() {
   if (search) search.value = query;
   renderDetail(activeHandle);
   renderGrid();
+  observeReveal(grid);
   syncUrl();
 }
 
@@ -202,6 +207,7 @@ filters.addEventListener("click", (event) => {
   if (button.dataset.category) activeCategory = button.dataset.category;
   renderFilters();
   renderGrid();
+  observeReveal(grid);
   syncUrl();
 });
 
@@ -210,6 +216,7 @@ grid.addEventListener("click", (event) => {
   if (!open) return;
   renderDetail(open.dataset.open);
   renderGrid();
+  observeReveal(grid);
   syncUrl();
   detail.scrollIntoView({ behavior: "smooth", block: "nearest" });
 });
@@ -217,6 +224,7 @@ grid.addEventListener("click", (event) => {
 search?.addEventListener("input", (event) => {
   query = event.target.value;
   renderGrid();
+  observeReveal(grid);
   syncUrl();
 });
 
