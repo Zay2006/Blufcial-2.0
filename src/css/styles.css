@@ -811,9 +811,9 @@ body.cart-open .cart-panel {
 }
 
 .collection-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(126, 176, 255, 0.38);
-  box-shadow: 0 28px 60px rgba(4, 12, 28, 0.5);
+  transform: translateY(-12px);
+  border-color: rgba(126, 176, 255, 0.45);
+  box-shadow: 0 32px 64px rgba(4, 12, 28, 0.58);
 }
 
 .collection-card img {
@@ -862,9 +862,9 @@ body.cart-open .cart-panel {
 }
 
 .product-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(126, 176, 255, 0.38);
-  box-shadow: 0 28px 60px rgba(4, 12, 28, 0.5);
+  transform: translateY(-12px);
+  border-color: rgba(126, 176, 255, 0.45);
+  box-shadow: 0 32px 64px rgba(4, 12, 28, 0.58);
 }
 
 .product-card .thumb {
@@ -1228,7 +1228,9 @@ details p {
 
 .collection-card:hover,
 .product-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-12px);
+  border-color: rgba(126, 176, 255, 0.45);
+  box-shadow: 0 32px 64px rgba(4, 12, 28, 0.58);
 }
 
 @keyframes rise {
