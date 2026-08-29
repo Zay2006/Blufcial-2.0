@@ -1226,6 +1226,11 @@ details p {
   transform: none;
 }
 
+.collection-card:hover,
+.product-card:hover {
+  transform: translateY(-6px);
+}
+
 @keyframes rise {
   from {
     opacity: 0;
