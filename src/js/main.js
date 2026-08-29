@@ -1,5 +1,6 @@
 import { bindCart } from "./cart.js";
 import { footerHTML, headerHTML } from "../chrome.js";
+import { initMotion } from "./motion.js";
 
 function currentPath() {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
@@ -30,6 +31,7 @@ export function initChrome() {
   });
 
   bindCart();
+  initMotion();
 }
 
 export function initMarquee() {

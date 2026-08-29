@@ -109,23 +109,36 @@ export function closeCart() {
   document.querySelector("[data-cart-open]")?.setAttribute("aria-expanded", "false");
 }
 
+function replay(el, className) {
+  if (!el) return;
+  el.classList.remove(className);
+  void el.offsetWidth;
+  el.classList.add(className);
+}
+
 export function toast(message) {
   const el = document.querySelector("[data-cart-toast]");
   if (!el) return;
   el.textContent = message;
   el.hidden = false;
+  replay(el, "is-show");
   clearTimeout(toast.timer);
   toast.timer = setTimeout(() => {
     el.hidden = true;
+    el.classList.remove("is-show");
   }, 2200);
 }
+
+let badgeReady = false;
 
 function paintBadge() {
   const count = cartCount();
   document.querySelectorAll("[data-cart-count]").forEach((badge) => {
     badge.textContent = String(count);
     badge.hidden = count < 1;
+    if (badgeReady && count > 0) replay(badge, "is-pop");
   });
+  badgeReady = true;
 }
 
 function paintCart() {
